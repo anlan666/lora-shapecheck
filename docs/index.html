@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' blob: data:; media-src blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>LoRA Shapecheck · Will this adapter fit?</title>
+    <meta
+      name="description"
+      content="Check PEFT LoRA A/B ranks and projection dimensions against local safetensors shards. Reads headers only, without PyTorch or a GPU."
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="row">
+        <svg viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="7" fill="#ffb762" />
+          <path d="M6 6h20v6H6zM6 14h6v12H6zM14 14h12v12H14z" fill="#101617" /></svg
+        ><strong>LoRA Shapecheck</strong>
+      </div>
+      <nav class="row">
+        <span class="muted">Local processing · No uploads</span>
+        <a
+          class="btn"
+          href="https://github.com/anlan666/lora-shapecheck/blob/main/README.zh-CN.md"
+          target="_blank"
+          rel="noopener"
+          >中文指南</a
+        >
+        <a
+          class="btn"
+          href="https://github.com/anlan666/lora-shapecheck"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <noscript>Enable JavaScript to process files in this tab.</noscript>
+      <div class="bar intro">
+        <div>
+          <h1>Will this LoRA fit?</h1>
+          <p>
+            Test a linear adapter against a model before allocating VRAM. Only safetensors headers
+            enter the comparison.
+          </p>
+        </div>
+        <button id="sample">Reset to demo</button>
+      </div>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <div class="stack">
+        <div class="grid inputs">
+          <section class="panel stack" id="adapter">
+            <span class="overline">01 / Adapter</span>
+            <h2 id="aName">Demo · PEFT LoRA</h2>
+            <button id="pickA">Choose adapter</button>
+          </section>
+          <div class="times" aria-hidden="true">×</div>
+          <section class="panel stack" id="model">
+            <span class="overline">02 / Base</span>
+            <h2 id="bName">Demo · grouped attention</h2>
+            <button id="pickB">Choose model shards</button>
+          </section>
+          <section class="panel stack">
+            <span class="overline">03 / Orientation</span
+            ><label><input type="checkbox" id="transpose" /> Fan-in, fan-out</label
+            ><button class="primary" id="download">Export findings</button>
+          </section>
+        </div>
+        <div class="bar">
+          <span id="mode" class="pill">Synthetic example</span
+          ><small
+            >Drop .safetensors or header JSON on either panel. Select all base shards
+            together.</small
+          >
+        </div>
+        <div id="result" class="stack">
+          <section class="panel stack" id="map">
+            <div class="bar">
+              <h2>Projection map</h2>
+              <span class="muted" id="counts"></span>
+            </div>
+            <div id="cells"></div>
+            <div class="bar">
+              <div class="row">
+                <span class="good">● Matched</span><span class="bad">● Review</span>
+              </div>
+              <small>Pick a tile to inspect one projection</small>
+            </div>
+          </section>
+          <section class="panel stack">
+            <div class="bar">
+              <h2>Shape report</h2>
+              <div class="row">
+                <input
+                  id="find"
+                  type="search"
+                  placeholder="Filter layer or issue"
+                  aria-label="Filter layer or issue"
+                /><label><input type="checkbox" id="only" checked /> Review only</label>
+              </div>
+            </div>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Adapter target</th>
+                    <th>A · B</th>
+                    <th>Expected</th>
+                    <th>Base</th>
+                    <th>Finding</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+            <button id="more">Show more</button>
+            <div class="bar">
+              <div id="hint"></div>
+              <button id="card">Save anonymous SVG</button>
+            </div>
+          </section>
+        </div>
+        <details class="panel">
+          <summary>What a match means</summary>
+          <p>
+            For A = [rank, in] and B = [out, rank], the base weight needs [out, in]. Fan-in, fan-out
+            swaps the expected axes. We check names and dimensions only. Adapter values,
+            architecture, tokenizer, quantization and model behavior remain unverified. No weights
+            are executed.
+          </p>
+        </details>
+      </div>
+    </main>
+    <footer>
+      <span>LoRA Shapecheck · MIT · No telemetry</span>
+      <div class="row">
+        <a href="https://github.com/anlan666/lora-shapecheck#readme" target="_blank" rel="noopener"
+          >Documentation</a
+        ><a href="https://github.com/anlan666/lora-shapecheck/issues" target="_blank" rel="noopener"
+          >Report an issue</a
+        >
+      </div>
+    </footer>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

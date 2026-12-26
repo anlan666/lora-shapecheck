@@ -1,0 +1,27 @@
+{
+  "name": "@anlan666/lora-shapecheck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Check PEFT LoRA A/B ranks and projection dimensions against local safetensors shards. Reads headers only, without PyTorch or a GPU.",
+  "license": "MIT",
+  "main": "docs/core.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": "github:anlan666/lora-shapecheck",
+  "keywords": [
+    "lora",
+    "peft",
+    "safetensors",
+    "huggingface",
+    "machine-learning",
+    "model-weights",
+    "llm"
+  ],
+  "bin": {
+    "lora-shapecheck": "cli.js"
+  }
+}
