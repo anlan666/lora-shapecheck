@@ -1,6 +1,8 @@
 # LoRA Shapecheck · 加载前检查矩阵
 
-[在线检查](https://anlan666.github.io/lora-shapecheck/) · [English](README.md) · [示例文件](examples)
+[在线检查](https://anlan666.github.io/lora-shapecheck/?lang=zh) · [English](README.md) · [示例文件](examples)
+
+页面右上角可切换中英文。文中的英文按钮名对应英文界面。
 
 先选一个 LoRA，再一次性选中底模的所有 safetensors 分片。红色方块代表需要核对的投影。点击可查看矩阵 A、B 的形状、期望尺寸和底模实际尺寸。内置样例有 32 组投影，包含 4 种故意设置的问题。
 
@@ -17,3 +19,14 @@ node --test
 ```
 
 退出码 0 表示全部匹配，1 表示存在待核对项或跳过的张量，2 表示输入无效或不受支持。样例返回 1。SVG 隐去张量名，JSON 保留完整名称。二进制文件仅读取文件头，单个头上限 100 MB。JSON 只校验形状信息。无法判断模型版本、权重质量、量化布局或实际推理效果。
+
+<!-- portable -->
+
+## 打包为单个网页
+
+在仓库根目录用 Node.js 20 或更新版本运行下面的命令。生成的 `lora-shapecheck.html` 自带脚本、样式、图标和 MIT 许可证。可以复制到另一台机器离线使用，外部文档链接仍需要联网。
+
+```sh
+node scripts/standalone.js > lora-shapecheck.html
+node --test
+```

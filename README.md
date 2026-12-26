@@ -33,3 +33,16 @@ Exit 0 means every recognized target matched and no extra adapter tensor was ski
 The plain JSON examples are header maps with shapes and dtypes. JSON input bypasses binary layout checks. An index file alone lacks shapes. Binary headers are limited to 100 MB each. No tensor values are read. Quantized packing, embeddings, convolutional adapters, merged QKV layouts, model revisions, tokenizer compatibility and actual quality are outside this test. This is a preflight, not a full format validator.
 
 For a new naming convention, contribute a tiny pair of synthetic header maps and the expected result in [test](test). Please keep model files out of issues.
+
+<!-- portable -->
+
+## Carry a single HTML file
+
+Open the demo in [English](https://anlan666.github.io/lora-shapecheck/?lang=en) or [简体中文](https://anlan666.github.io/lora-shapecheck/?lang=zh). Switch languages from the header. With Node.js 20+ you can also turn a reviewed checkout into one self-contained file. Keep it on a USB drive or use it on a machine without internet access.
+
+```sh
+node scripts/standalone.js > lora-shapecheck.html
+node --test
+```
+
+Open `lora-shapecheck.html` in a modern desktop browser. Each script, the stylesheet, the icon and the MIT license are included. The builder reads the checked-in files only. It has no access to a browser session. Documentation links still need a network connection.
