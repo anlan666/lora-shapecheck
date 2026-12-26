@@ -46,3 +46,9 @@ node --test
 ```
 
 Open `lora-shapecheck.html` in a modern desktop browser. Each script, the stylesheet, the icon and the MIT license are included. The builder reads the checked-in files only. It has no access to a browser session. Documentation links still need a network connection.
+
+<!-- related -->
+
+## Related tools
+
+Use [HF Cache Carry](https://github.com/anlan666/hf-cache-carry) to take a cached model to an offline machine. [Browse all ten demos](https://anlan666.github.io/anlan3422/).
